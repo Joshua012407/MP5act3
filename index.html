@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sort the Entered Array</title>
+</head>
+
+<body>
+    <h1>Sort the Entered Array</h1>
+    <p>Enter Numbers separated by commas: </p>
+    <input type="text" id="numbers">
+    <button onClick="getArray()">Submit</button>
+    <p id="result1"></p>
+    <br>
+    <button onclick="bubbleSort()">Sort Array</button>
+    <br>
+    <p id="result2"></p>
+    <script>
+        let myArray = [];
+        function getArray() {
+            let input = document.getElementById("numbers").value;
+            let values = input.split(",");
+            myArray = [];
+
+        for (let i = 0; i < values.length; i++) {
+        myArray.push(parseInt(values[i]));
+    }
+
+    document.getElementById("result1").innerHTML =
+        "Original Array: " + myArray;
+    }
+
+    function bubbleSort(){
+        document.getElementById("result2").innerHTML =
+        "Before Sorting: <br>";
+        for (let i = 0; i < myArray.length; i++) {
+             document.getElementById("result2").innerHTML +=
+          "Index " + i + " - " + myArray[i] + "<br>";
+    }
+    for (let i = 0; i < myArray.length - 1; i++) {
+        let swapped = false;
+        for (let j = 0; j < myArray.length - 1 - i; j++) {
+            if (myArray[j] > myArray[j + 1]) {
+                let temp = myArray[j];
+                 myArray[j] = myArray[j + 1];
+                 myArray[j + 1] = temp;
+                 swapped = true;
+             }
+       }
+       if (swapped === false) {
+           break;
+       }
+   }
+   document.getElementById("result2").innerHTML +=
+        "<br>After Sorting: <br>";
+        for (let i = 0; i < myArray.length; i++) {
+   document.getElementById("result2").innerHTML +=
+        "Index " + i + " - " + myArray[i] + "<br>";
+      }
+    document.getElementById("result2").innerHTML +=
+        "<br>Sorted Array: " + myArray;
+    }
+</script>
+</body>
+</html>
